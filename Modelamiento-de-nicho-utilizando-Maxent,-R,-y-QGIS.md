@@ -3,7 +3,7 @@
 
 Trabajaremos con datos de la especie Polylepis sericea. Descargaremos de GBIF los datos de esta especie usando R.
 
-### [Paso 2] (https://github.com/quipupe/species-distribution/wiki/2.-Verificando-las-ocurrencias-en-QGIS). Verificando las ocurrencias en QGIS
+### [Paso 2](https://github.com/quipupe/species-distribution/wiki/2.-Verificando-las-ocurrencias-en-QGIS). Verificando las ocurrencias en QGIS
 
 Los datos de ocurrencia se importarán a QGIS para observarlos en un mapa. Para este paso necesitamos el shapefile de Perú.
 
@@ -19,7 +19,8 @@ Utilizaremos RStudio para descargar capas ambientales o *layers* de Perú. En es
 
 En RStudio convertiremos las capas en formato **.sdat** a formato **ascii** el cual es el archivo de entrada de Maxent. Cargamos las capas en Maxent y generamos el modelamiento de nicho ecológico.
 
-### [Paso 6]()
+### [Paso 6](https://github.com/quipupe/species-distribution/wiki/6.-Observando-el-modelo-de-nicho-en-QGIS). Observando en QGIS el modelo generado en Maxent
+La capa **Polylepis_sericea.asc** generada por Maxent es cargada en QGIS para preparar el mapa final. 
 
 
 
