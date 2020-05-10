@@ -13,9 +13,13 @@ Quitaremos datos probablemente erróneos además de datos faltantes (NA).
 
 ### [Paso 4](https://github.com/quipupe/species-distribution/wiki/4.-Creacion-de-capas-ambientales-en-RStudio-y-QGIS). Creación de capas ambientales en RStudio y QGIS
 
-Utilizaremos RStudio para descargar capas ambientales o *layers* de Perú. En este caso las 19 capas ambientales de **bioclim** disponibles en WorldClim. Convertiremos estas capas a archivos que pueden ser cargados en QGIS y delimitaremos solo la sección correspondiente a Perú. Exportaremos estas capas para que nuevamente puedan ser convertidas en R a formato **ascii** el cual es el archivo de entrada de Maxent.
+Utilizaremos RStudio para descargar capas ambientales o *layers* de Perú. En este caso las 19 capas ambientales de **bioclim** disponibles en WorldClim. Convertiremos estas capas a archivos que pueden ser cargados en QGIS y delimitaremos solo la sección correspondiente a Perú. Exportaremos estas capas para que sean leídas nuevamente en R. 
 
-### [Paso 5]()
+### [Paso 5](https://github.com/quipupe/species-distribution/wiki/5.-Preparacion-de-los-archivos-para-correrlos-en-Maxent)
+
+En RStudio convertiremos las capas en formato **.sdat** a formato **ascii** el cual es el archivo de entrada de Maxent. Cargamos las capas en Maxent y generamos el modelamiento de nicho ecológico.
+
+### [Paso 6]()
 
 
 
