@@ -22,5 +22,5 @@ En RStudio convertiremos las capas en formato **.sdat** a formato **ascii** el c
 ### [Paso 6](https://github.com/quipupe/species-distribution/wiki/6.-Observando-el-modelo-de-nicho-en-QGIS). Observando en QGIS el modelo generado en Maxent
 La capa **Polylepis_sericea.asc** generada por Maxent es cargada en QGIS para preparar el mapa final. 
 
-
+<img src="https://user-images.githubusercontent.com/65085733/81513026-f1813200-92ea-11ea-81d1-e39e0b6d0b5d.png" width = "300">
 
