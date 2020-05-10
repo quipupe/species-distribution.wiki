@@ -82,9 +82,13 @@ Observe que hay dos puntos que se encuentran lejos de la distribución más com�
 
 Si hace un zoom a los puntos observamos que corresponden a las coordenadas **-77.59 -11.06** y **-74.14 -9.18**
 
+### Los siguientes pasos muestran cómo eliminar datos desde QGIS, esto es solo referencial. Continúe en el siguiente paso (limpieza de datos desde R)
+
 De clic derecho en ocurrencias y luego en la opción `Abrir tabla de atributos`. Para ordenar los datos según su longitud, de clic en en `decimalLon` y busque **-74.14 -9.18**. Yo los tengo en las filas 66, 67 y 68. Estos puntos no tienen datos de elevación.
 
 <img src="https://user-images.githubusercontent.com/65085733/81506222-74d65f80-92ba-11ea-9289-3f0ef8d66100.png" width="600">
+
+
 
 Es posible eliminarlos desde QGIS. Fíjese que hay otros puntos sin datos de elevación. En total deben ser unos 17 puntos.  Antes de eliminarlos, encontremos también el dato 
 
@@ -93,7 +97,7 @@ Para el caso del dato **-77.59 -11.06**, yo lo tengo en la fila 28 si los datos 
 
 Es sencillo eliminar los datos faltantes (NA) a la vez y se puede hacer en RStudio. Pero recuerde que podemos tener otros problemas como en el caso del dato de Lima que está en Ancash, por ello es importante realizar el control de calidad de los datos, antes de comenzar a hacer cualquier tipo de análisis. Para este tutorial, eliminaré estos 4 puntos desde QGIS. Para ello, recuerde las posiciones de las filas cuando los datos están ordenados por longitud (28, 66, 67, 68). El archivo que estoy usando **polylepis.csv** se obtiene desde [aqui](https://drive.google.com/file/d/1NQzDdpXD7V3_YX0A9iAXU0fjurg1q3YS/view?usp=sharing)
 
-En la tabla de atributos seleccione el ícono de lápiz que activa la opción `Conmutar al modo de edición`. Seleccion las  celdas que quiera borrar con la tecla `Ctrl` y luego elimínelas con el ícono rojo de trash o `Borrar objetos seleccionados` y luego guarde la edición dando clic en el diskette. 
+En la tabla de atributos seleccione el ícono de lápiz que activa la opción `Conmutar al modo de edición`. Selecciona las  celdas que quiera borrar con la tecla `Ctrl` y luego elimínelas con el ícono rojo de trash o `Borrar objetos seleccionados` y luego guarde la edición dando clic en el diskette. 
 
 <img src="https://user-images.githubusercontent.com/65085733/81506592-02b34a00-92bd-11ea-825a-fbcf1cae9924.png" width="600">
 
@@ -101,6 +105,32 @@ En la tabla de atributos seleccione el ícono de lápiz que activa la opción `C
 Observará que los puntos desaparecieron del mapa.
 
 <img src="https://user-images.githubusercontent.com/65085733/81506710-efed4500-92bd-11ea-8c7a-e182e8bd321e.png" width="600">
+
+La capa de ocurrencias se exporta nuevamente como `csv` si da clic derecho y escoge `Exportar -> Guardar objetos como` y en `Formato` escoge `Valores separados por comas [CSV]` 
+
+Sin embargo, hacerlo desde QGIS puede generar confusión ya que la tabla de atributos no tiene el mismo orden que el archivo `csv`. Para ello es mejor utilizar R. 
+
+Cargue el dataframe **ocurrencias** y ordénelo según longitud
+```
+ocurrencias[order(ocurrencias$decimalLongitude),]
+```
+Los puntos que debemos eliminar corresponden en este dataframe a las filas 87, 132, 133, 134
+```
+ocurrencias[-c(87, 132, 133, 134), ] #Nos mostrará una tabla sin esas filas
+```
+Pero ya que estamos en R, hagamos un buen control de calidad y eliminemos todas las ocurrencias que tengan datos faltantes `NA`
+```
+ocurrencias_editado <-ocurrencias[-c(87, 132, 133, 134), ]
+dim(ocurrencias_editado) #Teníamos 135 ocurrencias y quitamos cuatro por lo tanto el resultado debe ser 131
+na.omit(ocurrencias_editado) #Quitamos los datos que tengan datos NA
+ocurrencias_final <- na.omit(ocurrencias_editado)
+dim(ocurrencias_final) #La tabla final tendrá 85 datos
+```
+Preparemos el archivo para maxent, solo incluirá las primeras 3 columnas, species, longitude y latitude
+```
+ocurrencias_maxent <- ocurrencias_final[,c(1,2,3)]
+write.csv(ocurrencias_maxent, file = 'polylepis_maxent.csv', row.names = FALSE) #recuerde que el archivo se guarda en su working directory
+```
 
 
 # Notas adicionales
