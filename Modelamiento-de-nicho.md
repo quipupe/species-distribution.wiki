@@ -1,4 +1,4 @@
-# Tutorial para utilizar los 3 programas y realizar el modelamiento de nicho utilizando Maxent, R, y QGIS
+# Tutorial para realizar el modelamiento de nicho utilizando Maxent, R, y QGIS
 ### [Paso 1](https://github.com/quipupe/species-distribution/wiki/1.-Preparando-el-set-de-datos-en-RStudio). Preparando el set de datos en RStudio
 
 Trabajaremos con datos de la especie Polylepis sericea. Descargaremos de GBIF los datos de esta especie usando R.
