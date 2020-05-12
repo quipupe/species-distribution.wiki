@@ -1,7 +1,7 @@
 # Tutorial para realizar el modelamiento de nicho ecológico utilizando Maxent, R, y QGIS
 ### [Paso 1](https://github.com/quipupe/species-distribution/wiki/1.-Preparando-el-set-de-datos-en-RStudio). Preparando el set de datos en RStudio
 
-Trabajaremos con datos de la especie Polylepis sericea. Descargaremos de GBIF los datos de esta especie usando R.
+Trabajaremos con datos de la especie *Polylepis sericea*. Descargaremos de GBIF los datos de esta especie usando R.
 
 ### [Paso 2](https://github.com/quipupe/species-distribution/wiki/2.-Verificando-las-ocurrencias-en-QGIS). Verificando las ocurrencias en QGIS
 
