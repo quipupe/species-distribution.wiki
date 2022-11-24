@@ -17,7 +17,7 @@ Utilizaremos RStudio para descargar capas ambientales o *layers* de Perú. En es
 
 ### [Paso 5](https://github.com/quipupe/species-distribution/wiki/5.-Preparacion-de-los-archivos-para-correrlos-en-Maxent). Preparación de capas para integrarlas a Maxent
 
-En QGIS convertiremos las capas en formato **.tif** a formato **.asc**, que serán los archivos de entrada de Maxent. Cargamos las capas en Maxent y generamos el modelamiento de nicho ecológico.
+Cargamos las capas en Maxent y generamos el modelamiento de nicho ecológico.
 
 ### [Paso 6](https://github.com/quipupe/species-distribution/wiki/6.-Observando-el-modelo-de-nicho-en-QGIS). Observando en QGIS el modelo generado en Maxent
 La capa **Polylepis_sericea.asc** generada por Maxent es cargada en QGIS para preparar el mapa final. 
