@@ -13,7 +13,7 @@ Quitaremos datos probablemente erróneos.
 
 ### [Paso 4](https://github.com/quipupe/species-distribution/wiki/4.-Creacion-de-capas-ambientales-en-RStudio-y-QGIS). Creación de capas ambientales en RStudio y QGIS
 
-Utilizaremos RStudio para descargar capas ambientales o *layers* de Perú. En este caso las 19 capas ambientales de **bioclim** disponibles en WorldClim2. Convertiremos estas capas a archivos que pueden ser cargados en QGIS y delimitaremos solo la sección correspondiente a Perú. Exportaremos estas capas para que sean leídas nuevamente en R. 
+Utilizaremos RStudio para descargar capas ambientales o *layers* de Perú. En este caso las 19 capas ambientales de **bioclim** disponibles en WorldClim2. Convertiremos estas capas a archivos que pueden ser cargados en QGIS y delimitaremos solo la sección correspondiente a Perú.
 
 ### [Paso 5](https://github.com/quipupe/species-distribution/wiki/5.-Preparacion-de-los-archivos-para-correrlos-en-Maxent). Preparación de capas para integrarlas a Maxent
 
